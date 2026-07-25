@@ -1,0 +1,9 @@
+---
+description: Read and maintain canonical repository memory
+alwaysApply: true
+---
+
+At the start read AGENTS.md, .agent-memory/README.md, current-state.md,
+open-blockers.md and the first active next action. Code and executed tests win
+over memory. Update current state, completed work, next actions, verification
+matrix and session log after material checkpoints.

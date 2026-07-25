@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-orchestrator.local/schemas/optimizer-output.v1.json",
+  "title": "OptimizerOutput",
+  "type": "object",
+  "required": [
+    "status",
+    "plan_id",
+    "optimizer_version",
+    "solver_version",
+    "objective_value",
+    "actions",
+    "violated_requirements",
+    "recommended_operator_actions"
+  ],
+  "properties": {
+    "status": { "enum": ["generated", "review_required", "infeasible"] },
+    "plan_id": { "type": "string", "format": "uuid" },
+    "optimizer_version": { "type": "string" },
+    "solver_version": { "type": "string" },
+    "objective_value": { "type": ["number", "null"] },
+    "actions": { "type": "array", "items": { "type": "object" } },
+    "violated_requirements": { "type": "array", "items": { "type": "string" } },
+    "critical_tasks_at_risk": { "type": "array", "items": { "type": "string" } },
+    "minimum_required_extra_power_kw": { "type": "number", "minimum": 0 },
+    "minimum_required_extra_chargers": { "type": "integer", "minimum": 0 },
+    "minimum_required_extra_vehicles": { "type": "integer", "minimum": 0 },
+    "recommended_operator_actions": { "type": "array", "items": { "type": "string" } }
+  }
+}

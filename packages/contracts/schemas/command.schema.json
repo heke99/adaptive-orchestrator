@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-orchestrator.local/schemas/command.v1.json",
+  "title": "CanonicalCommandRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tenant_id",
+    "site_id",
+    "asset_id",
+    "plan_id",
+    "plan_version",
+    "command_type",
+    "payload",
+    "valid_from",
+    "valid_until",
+    "idempotency_key"
+  ],
+  "properties": {
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "site_id": { "type": "string", "format": "uuid" },
+    "asset_id": { "type": "string", "format": "uuid" },
+    "plan_id": { "type": "string", "format": "uuid" },
+    "plan_version": { "type": "integer", "minimum": 1 },
+    "command_type": {
+      "enum": ["set_charging_power", "start_charging", "stop_charging", "dispatch_task"]
+    },
+    "payload": { "type": "object" },
+    "valid_from": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "idempotency_key": { "type": "string", "minLength": 8 }
+  }
+}

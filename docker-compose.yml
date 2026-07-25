@@ -1,0 +1,145 @@
+name: adaptive-orchestrator
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      CONTROL_API_URL: http://control-api:8000
+      CONTROL_API_DEMO_TOKEN: ${CONTROL_API_DEMO_TOKEN:-local-shadow-token-change-me}
+      NEXT_PUBLIC_DEMO_TENANT_ID: ${NEXT_PUBLIC_DEMO_TENANT_ID:-00000000-0000-4000-8000-000000000001}
+    ports:
+      - "3000:3000"
+    depends_on:
+      control-api:
+        condition: service_healthy
+
+  control-api:
+    build:
+      context: .
+      dockerfile: services/control-api/Dockerfile
+    environment:
+      CONTROL_API_DEMO_TOKEN: ${CONTROL_API_DEMO_TOKEN:-local-shadow-token-change-me}
+      CONTROL_API_HOST: 0.0.0.0
+      CONTROL_API_PORT: 8000
+      OPTIMIZER_URL: http://optimizer:8100
+      SHADOW_MODE: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      optimizer:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  optimizer:
+    build:
+      context: .
+      dockerfile: services/optimizer/Dockerfile
+    ports:
+      - "8100:8100"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  simulator:
+    build:
+      context: .
+      dockerfile: services/simulator/Dockerfile
+    ports:
+      - "8200:8200"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8200/health')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  telemetry-ingestor:
+    build:
+      context: .
+      dockerfile: services/telemetry-ingestor/Dockerfile
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      NATS_URL: nats://adaptive:local-development-only@nats:4222
+      TELEMETRY_STALE_AFTER_SECONDS: 120
+      DEMO_TENANT_ID: 00000000-0000-4000-8000-000000000001
+      DEMO_SITE_ID: 00000000-0000-4000-8000-000000000101
+    ports:
+      - "8300:8300"
+    depends_on:
+      mosquitto:
+        condition: service_started
+      nats:
+        condition: service_healthy
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./infrastructure/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./infrastructure/mosquitto/acl:/mosquitto/config/acl:ro
+      - mosquitto-data:/mosquitto/data
+
+  nats:
+    image: nats:2.11.6-alpine
+    command: ["-c", "/etc/nats/nats-server.conf"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    volumes:
+      - ./infrastructure/nats/nats-server.conf:/etc/nats/nats-server.conf:ro
+      - nats-data:/data/jetstream
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8222/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-adaptive-local}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  mosquitto-data:
+  nats-data:
+  prometheus-data:
+  grafana-data:

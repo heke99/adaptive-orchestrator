@@ -1,0 +1,3 @@
+# Local development ACL. Production uses per-edge identities, TLS client
+# certificates and tenant/site-specific topic grants.
+topic readwrite tenant/+/site/+/#

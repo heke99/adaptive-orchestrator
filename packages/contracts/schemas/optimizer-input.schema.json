@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-orchestrator.local/schemas/optimizer-input.v1.json",
+  "title": "OptimizerInput",
+  "type": "object",
+  "required": [
+    "tenant_id",
+    "site_id",
+    "now",
+    "horizon_minutes",
+    "slot_minutes",
+    "grid_limit_kw",
+    "base_load_kw",
+    "vehicles",
+    "chargers",
+    "tasks",
+    "energy_prices"
+  ],
+  "properties": {
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "site_id": { "type": "string", "format": "uuid" },
+    "now": { "type": "string", "format": "date-time" },
+    "horizon_minutes": { "type": "integer", "minimum": 60, "maximum": 1440 },
+    "slot_minutes": { "type": "integer", "enum": [5, 10, 15, 30, 60] },
+    "grid_limit_kw": { "type": "number", "exclusiveMinimum": 0 },
+    "base_load_kw": { "type": "array", "items": { "type": "number", "minimum": 0 } },
+    "vehicles": { "type": "array", "items": { "type": "object" } },
+    "chargers": { "type": "array", "items": { "type": "object" } },
+    "tasks": { "type": "array", "items": { "type": "object" } },
+    "energy_prices": { "type": "array", "items": { "type": "number", "minimum": 0 } }
+  }
+}

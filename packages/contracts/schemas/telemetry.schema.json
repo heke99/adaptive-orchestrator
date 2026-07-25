@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-orchestrator.local/schemas/telemetry.v1.json",
+  "title": "CanonicalTelemetry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tenant_id",
+    "site_id",
+    "asset_id",
+    "asset_type",
+    "source_id",
+    "source_timestamp",
+    "received_timestamp",
+    "sequence_number",
+    "quality",
+    "idempotency_key",
+    "measurements"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "site_id": { "type": "string", "format": "uuid" },
+    "asset_id": { "type": "string", "format": "uuid" },
+    "asset_type": { "enum": ["vehicle", "battery", "charger", "meter"] },
+    "source_id": { "type": "string", "minLength": 1 },
+    "source_timestamp": { "type": "string", "format": "date-time" },
+    "received_timestamp": { "type": "string", "format": "date-time" },
+    "sequence_number": { "type": "integer", "minimum": 0 },
+    "quality": { "enum": ["good", "uncertain", "bad", "stale"] },
+    "idempotency_key": { "type": "string", "minLength": 8 },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": { "type": ["number", "string", "boolean", "null"] },
+      "properties": {
+        "soc": { "type": "number", "minimum": 0, "maximum": 1 },
+        "soh": { "type": "number", "minimum": 0, "maximum": 1 },
+        "temperature_c": { "type": "number", "minimum": -50, "maximum": 150 },
+        "power_kw": { "type": "number" },
+        "energy_kwh": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

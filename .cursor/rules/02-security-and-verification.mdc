@@ -1,0 +1,10 @@
+---
+description: Enforce tenant isolation, shadow safety and honest verification
+alwaysApply: true
+---
+
+Derive tenant/site access from auth membership and RLS. Never expose service
+credentials. UI and optimizer never reach devices. The edge revalidates every
+command and the MVP remains shadow-only. Never guess OEM mappings. Record
+verification as VERIFIED, PARTIAL, NOT RUN, FAILED or UNVERIFIED; never claim
+an unexecuted check passed.

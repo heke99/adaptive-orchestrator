@@ -1,0 +1,10 @@
+---
+description: Preserve canonical architecture and domain ownership
+alwaysApply: true
+---
+
+Supabase is the only system of record. Fastify is the only business API.
+Next.js is UI/BFF. JSON Schema owns wire contracts. Python owns optimization
+and forecasting. TypeScript owns control, telemetry, policy, ROI and edge
+orchestration. Do not create parallel implementations. Use UUID, UTC, kW, kWh,
+minor currency units and decimal 0–1 SoC/SoH.

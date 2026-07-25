@@ -1,0 +1,35 @@
+---
+description: Continue implementation across phases without stopping after planning or memory updates
+alwaysApply: true
+---
+
+# Continuous execution
+
+Phases are checkpoints, not separate assignments.
+
+Do not stop after:
+
+- analysis,
+- project-memory setup,
+- scaffolding,
+- a single phase,
+- documenting future work,
+- creating a branch,
+- creating a pull request,
+- encountering a verification-only blocker.
+
+After completing a checkpoint:
+
+1. update project memory,
+2. mark verified work complete,
+3. select the next unfinished action,
+4. continue implementation immediately.
+
+A blocker affecting one tool or integration does not block unrelated work.
+
+If an external API is unavailable, create the canonical interface, mock,
+simulator, configuration schema and contract tests, then continue.
+
+Do not report the overall project as complete unless the full Definition of
+Done is satisfied or every remaining item depends on an explicitly documented
+external dependency.

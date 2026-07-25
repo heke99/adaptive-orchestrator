@@ -1,0 +1,31 @@
+{
+  "annotations": { "list": [] },
+  "editable": false,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Control API up",
+      "targets": [{ "expr": "up{job=\"control-api\"}", "refId": "A" }],
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 6 }
+    },
+    {
+      "type": "stat",
+      "title": "Optimizer up",
+      "targets": [{ "expr": "up{job=\"optimizer\"}", "refId": "A" }],
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 6 }
+    },
+    {
+      "type": "stat",
+      "title": "Telemetry ingestor up",
+      "targets": [{ "expr": "up{job=\"telemetry-ingestor\"}", "refId": "A" }],
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 6 }
+    }
+  ],
+  "schemaVersion": 41,
+  "tags": ["adaptive", "operations"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "Adaptive Platform Health",
+  "uid": "adaptive-platform-health",
+  "version": 1
+}
